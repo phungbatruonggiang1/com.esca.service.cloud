@@ -1,0 +1,6 @@
+{
+    "device-control": {"handler": "iot|preferences"},
+    "fota":           {"handler": "updater"},
+    "app":            {"handler": "vn.sparc.esca.AppManager1"},
+    "power":          {"handler": "vn.sparc.esca.Power1.Restart", "args": ["cloud request"]}
+}

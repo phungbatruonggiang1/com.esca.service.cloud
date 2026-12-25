@@ -1,0 +1,30 @@
+[Unit]
+Description=ESCA cloud client (onboarding, MQTT, commands, updates)
+Requires=dbus.socket
+After=dbus.socket network-online.target esca-guardd.service
+Wants=network-online.target
+Before=esca-platform.target
+
+[Service]
+Type=notify
+NotifyAccess=main
+ExecStart=/usr/sbin/esca-cloud-client
+ExecReload=/bin/kill -HUP $MAINPID
+Restart=on-failure
+RestartSec=3
+WatchdogSec=15s
+User=esca-cloud
+SupplementaryGroups=esca
+StateDirectory=esca/cloud
+StateDirectoryMode=0700
+UMask=0077
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+NoNewPrivileges=yes
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+MemoryMax=96M
+
+[Install]
+WantedBy=esca-platform.target
